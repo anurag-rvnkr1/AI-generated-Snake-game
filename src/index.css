@@ -1,0 +1,136 @@
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-mono: "VT323", monospace;
+  --font-sans: "VT323", monospace;
+}
+
+@layer utilities {
+  .glitch-text {
+    position: relative;
+    color: white;
+  }
+  
+  .glitch-text::before,
+  .glitch-text::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #050508;
+  }
+  
+  .glitch-text::before {
+    left: 2px;
+    text-shadow: -2px 0 #00ffff;
+    clip: rect(44px, 450px, 56px, 0);
+    animation: glitch-anim 5s infinite linear alternate-reverse;
+  }
+  
+  .glitch-text::after {
+    left: -2px;
+    text-shadow: -2px 0 #ff00ff;
+    clip: rect(44px, 450px, 56px, 0);
+    animation: glitch-anim2 5s infinite linear alternate-reverse;
+  }
+
+  .scanlines {
+    position: relative;
+  }
+  
+  .scanlines::before {
+    content: " ";
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    z-index: 50;
+    background-size: 100% 2px, 3px 100%;
+    pointer-events: none;
+  }
+}
+
+@keyframes glitch-anim {
+  0% { clip: rect(12px, 9999px, 59px, 0); }
+  5% { clip: rect(65px, 9999px, 32px, 0); }
+  10% { clip: rect(43px, 9999px, 88px, 0); }
+  15% { clip: rect(89px, 9999px, 14px, 0); }
+  20% { clip: rect(22px, 9999px, 76px, 0); }
+  25% { clip: rect(54px, 9999px, 91px, 0); }
+  30% { clip: rect(18px, 9999px, 45px, 0); }
+  35% { clip: rect(77px, 9999px, 23px, 0); }
+  40% { clip: rect(31px, 9999px, 67px, 0); }
+  45% { clip: rect(92px, 9999px, 11px, 0); }
+  50% { clip: rect(48px, 9999px, 84px, 0); }
+  55% { clip: rect(15px, 9999px, 52px, 0); }
+  60% { clip: rect(81px, 9999px, 39px, 0); }
+  65% { clip: rect(27px, 9999px, 73px, 0); }
+  70% { clip: rect(63px, 9999px, 28px, 0); }
+  75% { clip: rect(9px, 9999px, 95px, 0); }
+  80% { clip: rect(56px, 9999px, 17px, 0); }
+  85% { clip: rect(34px, 9999px, 61px, 0); }
+  90% { clip: rect(88px, 9999px, 42px, 0); }
+  95% { clip: rect(21px, 9999px, 79px, 0); }
+  100% { clip: rect(69px, 9999px, 35px, 0); }
+}
+
+@keyframes glitch-anim2 {
+  0% { clip: rect(85px, 9999px, 12px, 0); }
+  5% { clip: rect(23px, 9999px, 78px, 0); }
+  10% { clip: rect(67px, 9999px, 34px, 0); }
+  15% { clip: rect(14px, 9999px, 91px, 0); }
+  20% { clip: rect(52px, 9999px, 47px, 0); }
+  25% { clip: rect(89px, 9999px, 19px, 0); }
+  30% { clip: rect(36px, 9999px, 65px, 0); }
+  35% { clip: rect(71px, 9999px, 28px, 0); }
+  40% { clip: rect(18px, 9999px, 83px, 0); }
+  45% { clip: rect(95px, 9999px, 41px, 0); }
+  50% { clip: rect(42px, 9999px, 76px, 0); }
+  55% { clip: rect(68px, 9999px, 22px, 0); }
+  60% { clip: rect(25px, 9999px, 89px, 0); }
+  65% { clip: rect(79px, 9999px, 15px, 0); }
+  70% { clip: rect(31px, 9999px, 58px, 0); }
+  75% { clip: rect(93px, 9999px, 44px, 0); }
+  80% { clip: rect(47px, 9999px, 81px, 0); }
+  85% { clip: rect(12px, 9999px, 69px, 0); }
+  90% { clip: rect(58px, 9999px, 26px, 0); }
+  95% { clip: rect(84px, 9999px, 53px, 0); }
+  100% { clip: rect(39px, 9999px, 97px, 0); }
+}
+
+@keyframes static-noise {
+  0% { transform: translate(0,0) }
+  10% { transform: translate(-5%,-5%) }
+  20% { transform: translate(-10%,5%) }
+  30% { transform: translate(5%,-10%) }
+  40% { transform: translate(-5%,15%) }
+  50% { transform: translate(-10%,5%) }
+  60% { transform: translate(15%,0) }
+  70% { transform: translate(0,10%) }
+  80% { transform: translate(-15%,0) }
+  90% { transform: translate(10%,5%) }
+  100% { transform: translate(5%,0) }
+}
+
+.bg-noise {
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  right: -50%;
+  bottom: -50%;
+  width: 200%;
+  height: 200vh;
+  background: transparent url('https://assets.iceable.com/img/noise-transparent.png') repeat 0 0;
+  background-repeat: repeat;
+  animation: static-noise .2s infinite;
+  opacity: .4;
+  visibility: visible;
+  pointer-events: none;
+  z-index: 40;
+}
